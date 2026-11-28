@@ -1,0 +1,31 @@
+# Optional: let an MAA on another machine reach the container's adb over the LAN.
+#
+# create.sh publishes adb on 127.0.0.1 only. This relay listens on the host's LAN address and admits one client.
+# Replace 192.0.2.10 (this host's LAN address) and 192.0.2.20 (the machine MAA runs on) below, then:
+#   sudo cp redroid-adb-lan@.service /etc/systemd/system/
+#   sudo systemctl daemon-reload
+#   sudo systemctl enable --now redroid-adb-lan@5555.service
+# The instance name is the port, the same on the LAN side and on 127.0.0.1. Needs socat.
+[Unit]
+Description=Redroid adb relay on port %i for one LAN client
+After=network-online.target docker.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=nobody
+Group=nogroup
+# nodelay on both sockets matters: adb sends a packet's 24-byte header and its payload as two writes, and with Nagle's algorithm on, socat holds the second until the first is acknowledged, which the other side delays by 40 ms. Without it an empty adb call from the client took 95 ms instead of 44 ms.
+# range= makes socat itself refuse any other client. IPAddressDeny/IPAddressAllow enforce the same in the kernel; 127.0.0.1 is socat's own hop to the published port.
+ExecStart=/usr/bin/socat TCP4-LISTEN:%i,bind=192.0.2.10,reuseaddr,fork,nodelay,range=192.0.2.20/32 TCP4:127.0.0.1:%i,nodelay
+IPAddressDeny=any
+IPAddressAllow=127.0.0.1 192.0.2.20
+Restart=on-failure
+RestartSec=2
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+
+[Install]
+WantedBy=multi-user.target

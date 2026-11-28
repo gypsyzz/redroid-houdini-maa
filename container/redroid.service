@@ -1,0 +1,16 @@
+# Optional: start the container after login. Install as a user unit:
+#   cp redroid.service ~/.config/systemd/user/ && systemctl --user enable redroid.service
+# The user has to be allowed to run docker without sudo. Change the name if REDROID_NAME was set for create.sh.
+[Unit]
+Description=Start the Redroid houdini container after desktop login
+After=graphical-session.target
+PartOf=graphical-session.target
+
+[Service]
+Type=oneshot
+# Give the session and the GPU a moment before Android starts rendering.
+ExecStartPre=/usr/bin/sleep 30
+ExecStart=/usr/bin/docker start redroid13-houdini
+
+[Install]
+WantedBy=graphical-session.target
