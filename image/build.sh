@@ -2,7 +2,7 @@
 set -euo pipefail
 
 # Build the Redroid 13 image with Intel's houdini ARM translator, patched so that it keeps working after its
-# built-in expiry date. See ../README.md.
+# built-in expiry date. See ../README.en.md (README.md in Chinese).
 #
 # Usage: build.sh [IMAGE]
 #   IMAGE   name and tag for the built image (default: redroid13-houdini:hpe14-patched)

@@ -2,7 +2,7 @@
 set -euo pipefail
 
 # Faster screenshots from a Redroid container, by keeping one screencap process warm on the device.
-# See README.md for how it works and the measurements.
+# See README.en.md (README.md in Chinese) for how it works and the measurements.
 #
 # Usage:
 #   fastcap.sh build              compile libfastcap.so and fastgz with the host compiler

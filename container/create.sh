@@ -2,7 +2,7 @@
 set -euo pipefail
 
 # Create and start one Redroid container from the image built by ../image/build.sh, wait until Android has booted
-# and switch Bluetooth off. See ../README.md for what the host needs first.
+# and switch Bluetooth off. See ../README.en.md (README.md in Chinese) for what the host needs first.
 #
 # Usage: create.sh
 #
@@ -38,7 +38,7 @@ if docker container inspect "$NAME" >/dev/null 2>&1; then
     die "Container already exists: $NAME"
 fi
 # Android talks to itself through binder; without the devices the container starts and never finishes booting.
-[[ -e /dev/binder || -e /dev/binderfs/binder ]] || die "No binder device on this host. Load the binder_linux module first (see README.md, 'What the host needs')."
+[[ -e /dev/binder || -e /dev/binderfs/binder ]] || die "No binder device on this host. Load the binder_linux module first (see README.en.md, 'What the host needs')."
 
 mkdir -p "$DATA_DIR"
 
