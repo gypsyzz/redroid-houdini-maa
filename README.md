@@ -8,7 +8,7 @@
 
 已知问题：
 1. Waydroid无法（轻易）多开
-2. libndnk 有bug,进入任何关卡会卡死，并在无boss关直接胜利。防止YJ官方以bug为理由封禁帐号，且恢复游戏的乐趣，选择libhoudini为x86转arm的转译器。
+2. libndk 有bug,进入任何关卡会卡死，并在无boss关直接胜利。防止YJ官方以bug为理由封禁帐号，且恢复游戏的乐趣，选择libhoudini为x86转arm的转译器。
 3. libhoudini有time bomb，在文件发布的9个月后停止运行，与容器创建时间无关。
 4. MAA的帧率偏低，只有5fps左右，导致在抄作业时容易误操作。
 
