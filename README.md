@@ -156,3 +156,10 @@ On 2026-11-28, against a container that has been running this setup:
 - [casualsnek/waydroid_script](https://github.com/casualsnek/waydroid_script): where the houdini version and its expiry were tracked.
 - [supremegamers/vendor_intel_proprietary_houdini](https://github.com/supremegamers/vendor_intel_proprietary_houdini), [rote66/redroid_libhoudini_hack](https://github.com/rote66/redroid_libhoudini_hack): the downloaded parts.
 - [intel/isa-l](https://github.com/intel/isa-l): the compressor in fastcap, built from source by `fastcap.sh`.
+
+## License
+
+MIT, see `LICENSE`. It covers the files in this repository.
+
+- `image/houdini.rc` is taken unchanged from `ayasa520/redroid-script`, which is also MIT; its notice is in `image/LICENSE.redroid-script`.
+- houdini and the other files that `image/build.sh` downloads are not part of this repository and are not covered by its license. houdini is proprietary to Intel.
